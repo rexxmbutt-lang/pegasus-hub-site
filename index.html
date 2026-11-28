@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>𝑷𝑬𝑮𝑨𝑺𝑼𝑺 𝑯𝑼𝑩</title>
+  <link rel="icon" href="https://files.catbox.moe/44bwsc.png">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <style>
+    :root{--bg:#000;--fg:#fff;--dim:rgba(255,255,255,.55);--line:rgba(255,255,255,.35);--ease:cubic-bezier(.22,1,.36,1);--gap:1.25rem;--pad:1.25rem;--nav:64px}
+    @media(min-width:768px){:root{--gap:1.5rem;--pad:2rem}}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    html,body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;min-height:100%}
+    button{font-family:inherit;cursor:pointer}
+    img,svg{max-width:100%}
+    svg{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .hidden{display:none!important}
+    .wrap{width:100%;max-width:72rem;margin:0 auto;padding:0 var(--pad)}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    .rv{animation:rise .75s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
+    #verify{min-height:100vh;display:flex;align-items:center;padding:4rem 0}
+    .vbox{max-width:30rem;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--gap)}
+    .brand{display:flex;align-items:center;justify-content:center;gap:14px}
+    .brand img{width:54px;height:54px;border-radius:12px;border:1.5px solid var(--fg);object-fit:cover}
+    .brand h1{font-size:clamp(22px,7vw,34px);letter-spacing:2px}
+    .vt{font-size:20px;letter-spacing:1px}
+    .vd{color:var(--dim);font-size:14px;line-height:1.7}
+    #ts{min-height:65px;max-width:100%;display:flex;justify-content:center;overflow:hidden}
+    .vn{font-size:13px;color:var(--dim)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;border:1.5px solid var(--fg);background:var(--fg);color:var(--bg);font-weight:700;font-size:14px;letter-spacing:.5px;text-align:center;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease),border-color .35s var(--ease)}
+    .btn:hover:not(:disabled){background:var(--bg);color:var(--fg);transform:translateY(-2px)}
+    .btn:active:not(:disabled){transform:scale(.98)}
+    .btn:disabled{background:transparent;color:var(--line);border-color:var(--line);cursor:not-allowed}
+    #goBtn{width:100%;max-width:26rem}
+    header{position:sticky;top:0;z-index:50;height:var(--nav);background:var(--bg);border-bottom:1.5px solid var(--fg);animation:fade .5s ease both}
+    header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:12px;min-width:0;background:none;border:0;color:var(--fg)}
+    .logo img{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--fg);object-fit:cover;flex:none}
+    .logo b{font-size:clamp(16px,4.6vw,20px);letter-spacing:2px;white-space:nowrap}
+    .menu{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);display:flex;align-items:center;justify-content:center;transition:background .3s var(--ease),color .3s var(--ease)}
+    .menu:hover{background:var(--fg);color:var(--bg)}
+    #menu{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1.5px solid var(--fg);padding:14px var(--pad) 18px;display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s}
+    #menu.open{opacity:1;visibility:visible;transform:none}
+    .nav{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font-size:13px;font-weight:700;letter-spacing:.5px;text-align:left;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+    .nav:hover,.nav.act{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+    @media(min-width:768px){
+      .menu{display:none}
+      #menu{position:static;flex-direction:row;align-items:center;gap:8px;padding:0;border:0;opacity:1;visibility:visible;transform:none;background:none}
+      .nav{width:auto;padding:10px 14px;border-radius:10px}
+      .nav svg{width:1.1em;height:1.1em}
+    }
+    .page{display:none;padding:4rem 0}
+    .page.act{display:block}
+    @media(min-width:768px){.page{padding:6rem 0}}
+    .sh{text-align:center;max-width:48rem;margin:0 auto 2.5rem}
+    .sh h3{font-size:clamp(24px,6.5vw,38px);letter-spacing:2px;line-height:1.25;margin-bottom:1rem}
+    .sh p{color:rgba(255,255,255,.85);font-size:14.5px;line-height:1.8}
+    .sh p+p{margin-top:1rem}
+    .narrow{max-width:42rem;margin:0 auto}
+    .grid{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .grid.two{grid-template-columns:1fr;align-items:stretch}
+    @media(min-width:768px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;height:100%;min-width:0;padding:1.5rem;border:1.5px solid var(--fg);border-radius:16px;text-align:left;transition:transform .5s var(--ease),background .5s var(--ease)}
+    .card:hover{transform:translateY(-4px);background:rgba(255,255,255,.04)}
+    .ic{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--fg);display:flex;align-items:center;justify-content:center;flex:none}
+    .ic svg{width:24px;height:24px}
+    .card h4{font-size:15px;letter-spacing:1px;line-height:1.4}
+    .card p{color:rgba(255,255,255,.8);font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+    .card p+p{margin-top:6px}
+    .card h4+.tabs{margin-top:0}
+    .tabs{display:grid;gap:8px;width:100%;margin-bottom:var(--gap)}
+    .tabs.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .tabs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tab{padding:12px 6px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font-size:12px;font-weight:700;letter-spacing:.4px;line-height:1.35;text-align:center;overflow-wrap:anywhere;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+    .tab:hover{transform:translateY(-2px)}
+    .tab.act{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+    @media(min-width:768px){.tab{font-size:13px;padding:12px 14px}}
+    .panel{display:none;min-width:0}
+    .panel.act{display:flex;flex-direction:column;flex:1;animation:rise .6s var(--ease) both}
+    .panel h4{font-size:16px;letter-spacing:1px;margin:1.25rem 0 .75rem}
+    .panel p{color:rgba(255,255,255,.82);font-size:14px;line-height:1.8}
+    .panel p+p{margin-top:12px}
+    pre{max-width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;white-space:pre;font-size:12.5px;line-height:1.6;font-family:ui-monospace,Menlo,Consolas,monospace;margin-bottom:var(--gap);color:var(--fg)}
+    .panel .btn,.card .btn{width:100%;margin-top:auto}
+    .kt{font-size:15px;letter-spacing:1px;line-height:1.5;margin:1.25rem 0;text-align:center}
+  </style>
+</head>
+<body>
+  <section id="verify">
+    <div class="wrap">
+      <div class="vbox">
+        <div class="brand rv">
+          <img src="https://files.catbox.moe/44bwsc.png" alt="Pegasus Hub" onerror="this.style.visibility='hidden'">
+          <h1>𝑷𝑬𝑮𝑨𝑺𝑼𝑺 𝑯𝑼𝑩</h1>
+        </div>
+        <div class="vt rv">𝗩𝗲𝗿𝗶𝗳𝘆 𝘆𝗼𝘂𝗿 𝗯𝗿𝗼𝘄𝘀𝗲𝗿</div>
+        <p class="vd rv">Complete the Cloudflare verification to continue to Pegasus Hub site. This verification takes a few minutes to complete. It will not affect your account or anything like that.</p>
+        <div id="ts" class="rv"></div>
+        <p class="vn rv">Complete the Cloudflare check to continue.</p>
+        <button id="goBtn" class="btn rv" disabled>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          𝐂𝐎𝐍𝐓𝐈𝐍𝐔𝐄 𝐓𝐎 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐏𝐄𝐆𝐀𝐒𝐔𝐒 𝐇𝐔𝐁
+        </button>
+      </div>
+    </div>
+  </section>
+  <div id="site" class="hidden">
+    <header>
+      <div class="wrap">
+        <button class="logo" data-p="dashboard" aria-label="Dashboard">
+          <img class="lg" alt="">
+          <b>𝑷𝑬𝑮𝑨𝑺𝑼𝑺 𝑯𝑼𝑩</b>
+        </button>
+        <button class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path id="menuIc" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav id="menu">
+          <button class="nav act" data-p="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>𝐃𝐀𝐒𝐇𝐁𝐎𝐀𝐑𝐃</button>
+          <button class="nav" data-p="script"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>𝐆𝐄𝐓 𝐒𝐂𝐑𝐈𝐏𝐓</button>
+          <button class="nav" data-p="key"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>𝐆𝐄𝐓 𝐊𝐄𝐘 𝐏𝐄𝐆𝐀𝐒𝐔𝐒 𝐇𝐔𝐁</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="page act" id="p-dashboard">
+        <div class="wrap">
+          <div class="sh">
+            <h3 class="rv">𝐏𝐄𝐆𝐀𝐒𝐔𝐒 𝐇𝐔𝐁</h3>
+            <p class="rv">Welcome to the Pegasus Hub Dashboard. Everything you need is in one place — powerful features, instant script access, and a secure key system. Designed for performance, built for players who want to win without the complicated setup.</p>
+            <p class="rv">This is not just a script. This is Pegasus Hub. Auto Farm, ESP, Speed, Teleport, and more — all packed into one clean UI. No lag, no crash, just pure domination in night with opah / Malam Sama Opah, Blade Ball, and Universal.</p>
+          </div>
+          <div class="grid">
+            <article class="card rv">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+              <h4>𝑷𝑬𝑮𝑨𝑺𝑼𝑺 𝑯𝑼𝑩 𝑺𝑪𝑹𝑰𝑷𝑻</h4>
+              <p>Script Lua roblox for a game. Get script in tab 𝐆𝐄𝐓 𝐒𝐂𝐑𝐈𝐏𝐓</p>
+            </article>
+            <article class="card rv">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></div>
+              <h4>𝐅𝐎𝐑 𝐏𝐄𝐆𝐀𝐒𝐔𝐒 𝐇𝐔𝐁</h4>
+              <p>Send your feedback or bug in discord, and contribution in community server.</p>
+            </article>
+            <article class="card rv">
+              <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+              <h4>𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑</h4>
+              <p>The developer name is Rexx official</p>
+              <p>@ pegasus hub - very good script Lua for Roblox</p>
+              <p>Developer :<br>𝑹𝒆𝒙𝒙 - 𝒐𝒇𝒇𝒊𝒄𝒊𝒂𝒍</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="p-script">
+        <div class="wrap">
+          <div class="sh"><h3 class="rv">𝑮𝒆𝒕 𝒔𝒄𝒓𝒊𝒑𝒕 𝒑𝒆𝒈𝒂𝒔𝒖𝒔 𝒉𝒖𝒃</h3></div>
+          <div class="narrow">
+            <div class="tabs c3 rv" data-group="s">
+              <button class="tab act" data-t="s1">MALAM SAMA OPAH</button>
+              <button class="tab" data-t="s2">BLADE BALL</button>
+              <button class="tab" data-t="s3">UNIVERSAL</button>
+            </div>
+            <div class="card rv" style="height:auto">
+              <div class="panel act" id="s1" style="width:100%">
+                <p>Pegasus Hub - Malam Sama Opah is designed to make your gameplay faster and easier. With Auto Farm, Auto Escape, and Smart Teleport, you can finish every night without stress. Stable, smooth, and updated for the latest version.</p>
+                <h4>𝑮𝒆𝒕 𝒏𝒊𝒈𝒉𝒕 𝒘𝒊𝒕𝒉 𝒐𝒑𝒂𝒉</h4>
+                <pre>loadstring(game:HttpGet("https://api.jnkie.com/api/v1/luascripts/public/e74b8d48af6f3a507d0eee79d14ab5b6959bd8693633f90357062998be6f9c9b/download"))()</pre>
+                <button class="btn cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>𝐂𝐎𝐏𝐘 𝐒𝐂𝐑𝐈𝐏𝐓</span></button>
+              </div>
+              <div class="panel" id="s2" style="width:100%">
+                <p>Pegasus Hub - Blade Ball gives you full control of the arena. Featuring Auto Parry, ESP, Aim Assist, and Speed Control, you can react faster than anyone. Built for competitive play with zero lag and maximum precision.</p>
+                <h4>𝑮𝒆𝒕 𝑩𝒍𝒂𝒅𝒆 𝑩𝒂𝒍𝒍</h4>
+                <pre>loadstring(game:HttpGet("https://api.jnkie.com/api/v1/luascripts/public/d51b3c78c20074596be281a841ac1a225bff94668b0ab65d26f0898c4b5bbfc1/download"))()</pre>
+                <button class="btn cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>𝐂𝐎𝐏𝐘 𝐒𝐂𝐑𝐈𝐏𝐓</span></button>
+              </div>
+              <div class="panel" id="s3" style="width:100%">
+                <p>Pegasus Hub - Universal works on almost any game. No key needed, just execute and enjoy. Packed with Fly, Speed, Teleport, Infinite Jump, and a clean UI that works everywhere. The perfect all-in-one script for daily use.</p>
+                <h4>𝑮𝒆𝒕 𝒖𝒏𝒊𝒗𝒆𝒓𝒔𝒂𝒍</h4>
+                <pre>loadstring(game:HttpGet("https://raw.githubusercontent.com/rexxmbutt-lang/pegasus-hub/refs/heads/main/pegasus.lua"))()</pre>
+                <button class="btn cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>𝐂𝐎𝐏𝐘 𝐒𝐂𝐑𝐈𝐏𝐓</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="p-key">
+        <div class="wrap">
+          <div class="sh"><h3 class="rv">𝐆𝐄𝐓 𝐊𝐄𝐘 𝐏𝐄𝐆𝐀𝐒𝐔𝐒 𝐇𝐔𝐁</h3></div>
+          <div class="grid two">
+            <article class="card rv">
+              <p>To use Pegasus Hub, you need a key. Don't worry, it's free and only takes a few minutes.</p>
+              <p>Click GET KEY below, complete the verification, and your key will appear automatically. This verification will not affect your account or anything like that.</p>
+              <p>Your Free Key is valid for 24 hours. After it expires, you can get a new one anytime with the same steps.</p>
+            </article>
+            <article class="card rv">
+              <div class="tabs c2" data-group="k">
+                <button class="tab act" data-t="k1">OPAH &amp; BLADE BALL</button>
+                <button class="tab" data-t="k2">UNIVERSAL</button>
+              </div>
+              <div class="panel act" id="k1" style="width:100%">
+                <p>This game requires a key to run.</p>
+                <p>Click GET KEY, complete the verification, and paste your key into the script. Your key is valid for 24 hours.</p>
+                <div class="kt">𝐆𝐄𝐓 𝐊𝐄𝐘 𝐏𝐄𝐆𝐀𝐒𝐔𝐒 𝐇𝐔𝐁 - 𝐎𝐍𝐋𝐘 𝐍𝐈𝐆𝐇𝐓 𝐖𝐈𝐓𝐇 𝐎𝐏𝐀𝐇 &amp; 𝐁𝐋𝐀𝐃𝐄 𝐁𝐀𝐋𝐋</div>
+                <button class="btn" id="keyBtn"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>𝐆𝐄𝐓 𝐊𝐄𝐘</button>
+              </div>
+              <div class="panel" id="k2" style="width:100%">
+                <p>No key needed for Universal.</p>
+                <p>Just copy the script and execute it. Enjoy!</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+  (function(){
+    var LOGO="https://files.catbox.moe/44bwsc.png";
+    // Site Key Turnstile asli Pegasus Hub
+    var SITEKEY="0x4AAAAAAGW2b8Tyisg6FBFx";
+    var TEST_MODE=false;
+    var KEYLINK="https://jnkie.com/get-key/pegasus-hub-getkey";
+    var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+    var goBtn=$("#goBtn");
+    if(TEST_MODE)goBtn.disabled=false;
+    $$(".lg").forEach(function(i){i.src=LOGO;i.onerror=function(){i.style.visibility="hidden"}});
+    function stagger(root){$$(".rv",root).forEach(function(e,i){e.style.setProperty("--i",i)})}
+    stagger($("#verify"));$$(".page").forEach(stagger);
+    function initTS(){
+      if(!window.turnstile||initTS.done)return;
+      initTS.done=true;
+      turnstile.render("#ts",{
+        sitekey:SITEKEY,theme:"dark",
+        callback:function(){goBtn.disabled=false},
+        "expired-callback":function(){if(!TEST_MODE)goBtn.disabled=true},
+        "error-callback":function(){if(!TEST_MODE)goBtn.disabled=true},
+        "timeout-callback":function(){if(!TEST_MODE)goBtn.disabled=true}
+      });
+    }
+    var tries=0,iv=setInterval(function(){initTS();if(initTS.done||++tries>100)clearInterval(iv)},150);
+    goBtn.addEventListener("click",function(){
+      if(goBtn.disabled)return;
+      $("#verify").classList.add("hidden");
+      $("#site").classList.remove("hidden");
+      show("dashboard");
+    });
+    var menu=$("#menu"),mb=$("#menuBtn"),ic=$("#menuIc");
+    function toggle(o){
+      menu.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);
+      ic.setAttribute("d",o?"M6 6l12 12M18 6L6 18":"M4 7h16M4 12h16M4 17h16");
+    }
+    mb.onclick=function(){toggle(!menu.classList.contains("open"))};
+    window.addEventListener("resize",function(){if(innerWidth>=768)toggle(false)});
+    function show(p){
+      $$(".page").forEach(function(e){e.classList.toggle("act",e.id==="p-"+p)});
+      $$(".nav").forEach(function(e){e.classList.toggle("act",e.dataset.p===p)});
+      toggle(false);window.scrollTo({top:0});
+    }
+    $$("[data-p]").forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+    $$(".tabs").forEach(function(g){
+      $$(".tab",g).forEach(function(t){t.onclick=function(){
+        $$(".tab",g).forEach(function(x){
+          x.classList.toggle("act",x===t);
+          document.getElementById(x.dataset.t).classList.toggle("act",x===t);
+        });
+      }});
+    });
+    $$(".cp").forEach(function(b){b.onclick=function(){
+      var txt=$("pre",b.parentNode).textContent.trim(),lab=$("span",b);
+      var done=function(){var o=lab.textContent;lab.textContent="𝐂𝐎𝐏𝐈𝐄𝐃";setTimeout(function(){lab.textContent=o},1500)};
+      function fb(){var t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(t);done()}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else fb();
+    }});
+    $("#keyBtn").onclick=function(){window.open(KEYLINK,"_blank","noopener")};
+  })();
+  </script>
+</body>
+</html>
